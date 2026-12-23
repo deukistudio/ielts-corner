@@ -1,0 +1,9 @@
+{
+  "name": "ielts-farmer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A focused IELTS self-study workspace prototype.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
