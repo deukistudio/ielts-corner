@@ -1226,6 +1226,8 @@ fetch('/api/today').catch(() => null);
   var buttons = Array.prototype.slice.call(switcher.querySelectorAll("button[data-language]"));
   var translations = {
     "Huy hiệu":"Badges", "Chuỗi 6 ngày":"6-day streak", "Tai thính 81%":"Sharp ears 81%", "Tăng 0.5 band":"Up 0.5 band", "Đã đạt":"Earned", "Chưa mở":"Locked", "Bản đồ hiện tại":"Current scores", "Bài chẩn đoán đầu":"First diagnostic",
+    "HÀNH TRÌNH CỦA MINH ANH":"MINH ANH'S LEARNING JOURNEY", "Minh Anh, bạn đang tiến gần mục tiêu":"Minh Anh, you're getting closer to your target of", "Mục tiêu 6.5":"Target 6.5", "Bước tiếp theo của bạn":"Your next step", "Writing hiện là kỹ năng cần ưu tiên nhất trong bản đồ này.":"Writing is the skill to focus on next, based on this score map.", "Luyện Writing":"Practise Writing",
+    "Band hiện tại":"Current band", "HỒ SƠ HỌC TẬP":"LEARNER PROFILE", "IELTS Academic":"IELTS Academic", "NHỊP HỌC CỦA BẠN":"YOUR STUDY STREAK", "ngày":"days", "Ngày học được đánh dấu":"Study days are marked", "Hồ sơ và nhịp học của Minh Anh":"Minh Anh's profile and study streak",
     "Không gian học":"Study space", "Hôm nay":"Today", "Phòng luyện tập":"Practice room", "Tiến bộ":"Progress", "Lịch học":"Study plan", "Thi thử":"Mock test", "Giao diện & hồ sơ":"Appearance & profile", "KHU HỌC TẬP":"LEARNING SPACE", "TỰ HỌC IELTS CÓ HỆ THỐNG":"A structured IELTS self-study space", "ngày học":"day streak",
     "BỘ SƯU TẬP IELTS":"IELTS COLLECTION", "Tìm đúng bài, học đúng nhịp":"Find the right practice, at your pace", "Lịch của tôi":"My schedule", "Tất cả":"All", "◖ Nghe":"◖ Listening", "▤ Đọc":"▤ Reading", "✎ Viết":"✎ Writing", "◉ Nói":"◉ Speaking", "GỢI Ý ĐỂ BẮT ĐẦU":"A PLACE TO START", "Bài luyện nổi bật":"Featured practice", "Xem toàn bộ":"View all", "Săn tìm âm cuối":"Catch the final sounds", "8 câu ngắn · độ khó vừa":"8 short questions · intermediate", "Giữ ý, đổi cách nói":"Keep the meaning, change the wording", "Đọc sâu · diễn đạt lại":"Read deeply · paraphrase", "Viết luận điểm rõ":"Build a clear argument", "Mở bài · nêu quan điểm":"Introduction · state your view", "Nói theo nhịp tự nhiên":"Speak with a natural rhythm", "Nghe mẫu · chia cụm":"Listen · practise in chunks", "Chưa có bài phù hợp. Thử từ khóa khác nhé.":"No matching practice. Try another search term.", "Cách luyện thêm":"More ways to practise", "Chunk practice, collocations và đọc sâu nằm trong phòng luyện tập.":"Find chunk practice, collocations and deep reading in the practice room.", "Khám phá phương pháp":"Explore practice methods", "LỘ TRÌNH HÔM NAY":"TODAY'S PLAN", "Các bước tiếp theo":"Next steps", "Mở lịch học":"Open schedule", "TỪ VỰNG":"VOCABULARY", "Ôn lại cụm từ đã lưu":"Review saved phrases", "5 phút":"5 minutes", "NÓI":"SPEAKING", "Shadowing: kể về một nơi bạn thích":"Shadowing: describe a place you like", "Nghe mẫu, chia cụm, rồi nói theo nhịp.":"Listen, break it into chunks, then speak along.", "8 phút":"8 minutes", "GÓC TỰ HỌC":"STUDY GUIDE", "Gợi ý hôm nay":"Today's suggestion", "MẪU":"SAMPLE", "Hôm nay mình nên bắt đầu từ đâu?":"Where should I start today?", "Thử 12 phút dictation trước nhé. Một mục tiêu nhỏ: nghe ra âm cuối /t/ và /d/.":"Try 12 minutes of dictation. Small goal: hear the final /t/ and /d/ sounds.", "Mở bài nghe":"Open listening practice", "GỢI Ý TIẾP THEO":"UP NEXT", "Còn 8 phút? Luyện shadowing":"Have 8 minutes? Try shadowing", "HỒ SƠ HỌC TẬP":"LEARNER PROFILE", "IELTS Academic · mục tiêu 6.5":"IELTS Academic · target 6.5", "TIẾN ĐỘ MỤC TIÊU":"GOAL PROGRESS", "Ước tính từ bài luyện mẫu, không phải điểm IELTS chính thức.":"An estimate based on sample practice, not an official IELTS score.", "Xem bản đồ tiến bộ":"View progress map", "NHỊP HỌC TUẦN NÀY":"THIS WEEK", "6 ngày":"6 days", "có học":"studied", "CN · nghỉ có kế hoạch":"Sun · planned rest", "Xem lịch tuần":"View weekly plan",
     "GÓC CỦA BẠN":"YOUR SPACE", "Một series IELTS.":"One IELTS series.", "Mở cuốn đầu tiên.":"Open your first book.", "Chọn một tập theo chủ đề. Bên trong, bốn kỹ năng chờ bạn mở.":"Choose a themed volume. Inside, four skills are ready to explore.", "THE COMPLETE PRACTICE SERIES":"THE COMPLETE PRACTICE SERIES", "Twenty themed volumes, each opening into all four IELTS skills.":"Twenty themed volumes, each with all four IELTS skills.", "Pick any book, any time":"Pick any book, any time", "Chọn một tập để bắt đầu":"Choose a volume to begin", "Mỗi tập mở ra đủ bốn kỹ năng":"Every volume includes all four skills", "Mở tập":"Open volume", "Mở sách":"Open book", "Choose your skill":"Choose your skill", "All practice books":"All practice books", "Bài luyện hôm nay":"Today's practice", "Chọn kỹ năng khác":"Choose another skill", "Nghe và chép chính tả":"Listen and write what you hear", "Bắt nhịp và nói theo":"Match the rhythm and speak along", "Ghi nhớ cụm có nghĩa":"Learn meaningful chunks", "Kết hợp từ tự nhiên":"Use natural word combinations", "Đọc sâu và diễn đạt lại":"Read deeply and paraphrase", "Nghe và bắt lấy âm cuối":"Listen for final sounds", "12 phút":"12 minutes", "Nghe câu mẫu, nhập lại điều bạn nghe được. Bạn có thể nghe lại trước khi xem đáp án.":"Listen to the sample and type what you hear. Replay it before checking your answer.", "CLIP MẪU · GIỌNG ANH - MỸ":"SAMPLE CLIP · AMERICAN ENGLISH", "Sẵn sàng":"Ready", "Câu bạn nghe được":"What you heard", "Kiểm tra câu trả lời":"Check answer", "Hiện gợi ý":"Show hint", "Gợi ý học:":"Study tip:", "Lưu bài":"Save practice", "Bài luyện hôm nay":"Today's practice", "Chọn kỹ năng.":"Choose a skill.", "Mở một trong bốn cuốn kỹ năng để bắt đầu.":"Open one of the four skill books to begin.", "Luyện tập":"Practice", "Lịch":"Schedule", "Giao diện":"Appearance",
@@ -1278,6 +1280,87 @@ fetch('/api/today').catch(() => null);
   const prev = document.getElementById('pb-prev');
   const next = document.getElementById('pb-next');
   if (!prev || !next) return;
+  const goal = document.getElementById('pb-goal-band');
+  const goalInline = document.getElementById('pb-goal-inline');
+  const goalLabel = document.getElementById('pb-goal-label');
+  const badgeGoal = document.getElementById('pb-badge-goal');
+  const bandTrack = document.querySelector('#view-progress .pb-band-track');
+  const streakCount = document.getElementById('pb-streak-count');
+  const calendar = document.getElementById('pb-calendar');
+  const monthLabel = document.getElementById('pb-month');
+  const currentBand = 6;
+  const locale = () => document.documentElement.lang === 'en' ? 'en-US' : 'vi-VN';
+  function syncGoal() {
+    const target = localStorage.getItem('ielts-farmer-goal-band') || '6.5';
+    goal.textContent = target;
+    goalInline.textContent = target;
+    badgeGoal.textContent = target;
+    goalLabel.textContent = document.documentElement.lang === 'en' ? `Target ${target}` : `Mục tiêu ${target}`;
+    const progress = Math.min(100, currentBand / Number(target) * 100);
+    bandTrack.querySelector('i').style.width = `${progress}%`;
+    bandTrack.setAttribute('aria-label', document.documentElement.lang === 'en'
+      ? `Current band ${currentBand.toFixed(1)} out of target ${target}`
+      : `Band hiện tại ${currentBand.toFixed(1)} trên mục tiêu ${target}`);
+  }
+  function renderCalendar() {
+    const language = document.documentElement.lang;
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = today.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+    const streakDays = Number(streakCount.textContent);
+    const streakStart = new Date(year, month, today.getDate() - streakDays + 1);
+    const dateLabel = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long', year: 'numeric' });
+    const weekLabel = new Intl.DateTimeFormat(locale(), { weekday: 'short' });
+    monthLabel.textContent = new Intl.DateTimeFormat(locale(), { month: 'long', year: 'numeric' }).format(today);
+    calendar.setAttribute('aria-label', language === 'en' ? 'Study streak calendar' : 'Lịch streak học tập');
+    calendar.replaceChildren();
+    const weekdayRow = document.createElement('div');
+    weekdayRow.className = 'pb-calendar-weekdays';
+    weekdayRow.setAttribute('role', 'row');
+    for (let weekday = 0; weekday < 7; weekday += 1) {
+      const label = document.createElement('span');
+      label.className = 'pb-calendar-weekday';
+      label.textContent = weekLabel.format(new Date(2024, 0, 1 + weekday));
+      label.setAttribute('role', 'columnheader');
+      weekdayRow.append(label);
+    }
+    calendar.append(weekdayRow);
+    const cellCount = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+    for (let cell = 0; cell < cellCount; cell += 1) {
+      if (cell % 7 === 0) {
+        const week = document.createElement('div');
+        week.className = 'pb-calendar-week';
+        week.setAttribute('role', 'row');
+        calendar.append(week);
+      }
+      const week = calendar.lastElementChild;
+      const dayNumber = cell - firstWeekday + 1;
+      const day = document.createElement('span');
+      if (dayNumber < 1 || dayNumber > daysInMonth) {
+        day.className = 'pb-calendar-empty';
+        day.setAttribute('role', 'gridcell');
+        day.setAttribute('aria-hidden', 'true');
+        week.append(day);
+        continue;
+      }
+      const date = new Date(year, month, dayNumber);
+      const inStreak = date >= streakStart && date <= today;
+      day.className = `pb-calendar-day${inStreak ? ' is-streak' : ''}${dayNumber === today.getDate() ? ' is-today' : ''}`;
+      day.textContent = String(dayNumber);
+      day.setAttribute('role', 'gridcell');
+      day.setAttribute('aria-label', `${dateLabel.format(date)}${inStreak ? (language === 'en' ? ', study streak day' : ', ngày trong chuỗi học') : ''}`);
+      week.append(day);
+    }
+  }
+  syncGoal();
+  renderCalendar();
+  document.getElementById('save-settings').addEventListener('click', syncGoal);
+  document.querySelectorAll('.language-switch [data-language]').forEach((button) => button.addEventListener('click', () => {
+    syncGoal();
+    renderCalendar();
+  }));
   // Sample data: Reading and Speaking rose 0.5, Listening is stable, Writing has no earlier score
   const scores = { now: [6.5, 6, 5.5, 6], before: [6.5, 5.5, null, 5.5] };
   function show(period) {

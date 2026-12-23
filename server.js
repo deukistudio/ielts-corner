@@ -6,6 +6,12 @@ const dashboard = require('./lib/dashboard');
 const port = Number(process.env.PORT) || 4173;
 const root = __dirname;
 const attempts = [];
+const publicFiles = new Set([
+  '/index.html',
+  '/styles.css',
+  '/app.js',
+  '/practice-book-art.svg'
+]);
 
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -22,12 +28,12 @@ function sendJson(response, status, payload) {
 
 function serveFile(response, pathname) {
   const requested = pathname === '/' ? '/index.html' : pathname;
-  const safePath = path.normalize(path.join(root, requested));
-  if (!safePath.startsWith(root)) {
-    response.writeHead(403);
-    response.end('Forbidden');
+  if (!publicFiles.has(requested)) {
+    response.writeHead(404);
+    response.end('Not found');
     return;
   }
+  const safePath = path.join(root, requested.slice(1));
 
   fs.readFile(safePath, (error, data) => {
     if (error) {
