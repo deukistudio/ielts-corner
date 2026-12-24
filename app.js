@@ -360,6 +360,87 @@ function saveLocal(key, value) {
   }
 }
 
+function updateHomeProfile() {
+  const profile = $('.profile-summary');
+  if (!profile) return;
+  profile.classList.add('home-profile-card');
+
+  const heading = $('.profile-heading', profile);
+  heading.classList.add('home-profile-heading');
+  $('.profile-avatar', heading).classList.add('home-profile-avatar');
+  if (!$('.home-profile-bio', profile)) {
+    const bio = document.createElement('p');
+    bio.className = 'home-profile-bio';
+    bio.textContent = 'Mình đang xây thói quen luyện đều để chạm mục tiêu IELTS.';
+    heading.after(bio);
+  }
+
+  let records = $('.home-profile-records', profile);
+  if (!records) {
+    records = document.createElement('div');
+    records.className = 'home-profile-records';
+    records.setAttribute('aria-label', 'Hồ sơ học tập');
+    const items = [
+      ['🏅', 'Huy hiệu', 'home-profile-badges'],
+      ['📝', 'Đề đã làm', 'home-profile-tests'],
+      ['◷', 'Giờ hoạt động', 'home-profile-hours']
+    ];
+    items.forEach(([icon, label, valueClass]) => {
+      const item = document.createElement('div');
+      item.className = 'home-profile-record';
+      const iconElement = document.createElement('span');
+      iconElement.className = 'home-profile-record-icon';
+      iconElement.setAttribute('aria-hidden', 'true');
+      iconElement.textContent = icon;
+      const value = document.createElement('strong');
+      value.className = valueClass;
+      const caption = document.createElement('small');
+      caption.textContent = label;
+      item.append(iconElement, value, caption);
+      records.append(item);
+    });
+    $('.profile-link', profile).before(records);
+  }
+
+  const earnedBadges = document.querySelectorAll('#view-progress .pb-badges li:not(.locked)').length;
+  const testRecords = safeRead('ielts-farmer-test-records', []);
+  const savedActiveSeconds = Number(safeRead('ielts-farmer-active-seconds', 0));
+  const activeSeconds = Number.isFinite(savedActiveSeconds) ? savedActiveSeconds : 0;
+  $('.home-profile-badges', profile).textContent = String(earnedBadges);
+  $('.home-profile-tests', profile).textContent = String(Array.isArray(testRecords) ? testRecords.length : 0);
+  $('.home-profile-hours', profile).textContent = `${(Number(activeSeconds) / 3600).toFixed(1)}h`;
+
+  const targetBand = localStorage.getItem('ielts-farmer-goal-band') || '6.5';
+  const language = document.documentElement.lang;
+  const goalSummary = $('.profile-heading>div:last-child>span', profile);
+  goalSummary.textContent = language === 'en' ? `IELTS Academic · target ${targetBand}` : `IELTS Academic · mục tiêu ${targetBand}`;
+  $('.goal-track>div:first-child>strong small', profile).textContent = `/ ${targetBand}`;
+  $('.goal-meter i', profile).style.width = `${Math.min(100, 6 / Number(targetBand) * 100)}%`;
+}
+
+function trackActiveStudyTime() {
+  let lastActivity = Date.now();
+  let lastTick = lastActivity;
+  const refreshProfile = () => updateHomeProfile();
+  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((eventName) => {
+    document.addEventListener(eventName, () => { lastActivity = Date.now(); }, { passive: true });
+  });
+  document.addEventListener('visibilitychange', () => {
+    lastActivity = Date.now();
+    lastTick = lastActivity;
+  });
+  window.setInterval(() => {
+    const now = Date.now();
+    if (document.visibilityState === 'visible' && now - lastActivity < 120000) {
+      const elapsed = Math.max(0, Math.min(now - lastTick, 30000));
+      const activeSeconds = safeRead('ielts-farmer-active-seconds', 0) + Math.floor(elapsed / 1000);
+      saveLocal('ielts-farmer-active-seconds', activeSeconds);
+      refreshProfile();
+    }
+    lastTick = now;
+  }, 15000);
+}
+
 function showToast(message) {
   const toast = $('#toast');
   toast.textContent = message;
@@ -1099,6 +1180,11 @@ $('#finish-full-test').addEventListener('click', () => {
     return score + segment.questions.filter((question, index) => normalizeTestAnswer(session.answers[start + index]) === normalizeTestAnswer(question.answer)).length;
   }, 0);
   session.finished = true;
+  const storedTestRecords = safeRead('ielts-farmer-test-records', []);
+  const testRecords = Array.isArray(storedTestRecords) ? storedTestRecords : [];
+  testRecords.push({ testId: testKey, score: session.score, total: 40, completedAt: new Date().toISOString() });
+  saveLocal('ielts-farmer-test-records', testRecords);
+  updateHomeProfile();
   setExercise(activeExercise);
 });
 $('#restart-full-test').addEventListener('click', () => {
@@ -1167,6 +1253,7 @@ $('#kids-mode-toggle').addEventListener('click', () => setLearnerMode(document.b
 $('#save-settings').addEventListener('click', () => {
   localStorage.setItem('ielts-farmer-goal-band', $('#goal-band').value);
   localStorage.setItem('ielts-farmer-study-time', $('#study-time').value);
+  updateHomeProfile();
   showToast('Đã lưu mục tiêu và nhịp học trên thiết bị này.');
 });
 
@@ -1217,6 +1304,8 @@ document.addEventListener('keydown', (event) => {
 });
 
 syncState();
+updateHomeProfile();
+trackActiveStudyTime();
 setExercise('dictation');
 fetch('/api/today').catch(() => null);
 
@@ -1227,6 +1316,7 @@ fetch('/api/today').catch(() => null);
   var translations = {
     "Huy hiệu":"Badges", "Chuỗi 6 ngày":"6-day streak", "Tai thính 81%":"Sharp ears 81%", "Tăng 0.5 band":"Up 0.5 band", "Đã đạt":"Earned", "Chưa mở":"Locked", "Bản đồ hiện tại":"Current scores", "Bài chẩn đoán đầu":"First diagnostic",
     "HÀNH TRÌNH CỦA MINH ANH":"MINH ANH'S LEARNING JOURNEY", "Minh Anh, bạn đang tiến gần mục tiêu":"Minh Anh, you're getting closer to your target of", "Mục tiêu 6.5":"Target 6.5", "Bước tiếp theo của bạn":"Your next step", "Writing hiện là kỹ năng cần ưu tiên nhất trong bản đồ này.":"Writing is the skill to focus on next, based on this score map.", "Luyện Writing":"Practise Writing",
+    "Đề đã làm":"Tests taken", "Giờ hoạt động":"Active hours", "Mình đang xây thói quen luyện đều để chạm mục tiêu IELTS.":"I'm building a steady study habit, one practice at a time.",
     "Band hiện tại":"Current band", "HỒ SƠ HỌC TẬP":"LEARNER PROFILE", "IELTS Academic":"IELTS Academic", "NHỊP HỌC CỦA BẠN":"YOUR STUDY STREAK", "ngày":"days", "Ngày học được đánh dấu":"Study days are marked", "Hồ sơ và nhịp học của Minh Anh":"Minh Anh's profile and study streak",
     "Không gian học":"Study space", "Hôm nay":"Today", "Phòng luyện tập":"Practice room", "Tiến bộ":"Progress", "Lịch học":"Study plan", "Thi thử":"Mock test", "Giao diện & hồ sơ":"Appearance & profile", "KHU HỌC TẬP":"LEARNING SPACE", "TỰ HỌC IELTS CÓ HỆ THỐNG":"A structured IELTS self-study space", "ngày học":"day streak",
     "BỘ SƯU TẬP IELTS":"IELTS COLLECTION", "Tìm đúng bài, học đúng nhịp":"Find the right practice, at your pace", "Lịch của tôi":"My schedule", "Tất cả":"All", "◖ Nghe":"◖ Listening", "▤ Đọc":"▤ Reading", "✎ Viết":"✎ Writing", "◉ Nói":"◉ Speaking", "GỢI Ý ĐỂ BẮT ĐẦU":"A PLACE TO START", "Bài luyện nổi bật":"Featured practice", "Xem toàn bộ":"View all", "Săn tìm âm cuối":"Catch the final sounds", "8 câu ngắn · độ khó vừa":"8 short questions · intermediate", "Giữ ý, đổi cách nói":"Keep the meaning, change the wording", "Đọc sâu · diễn đạt lại":"Read deeply · paraphrase", "Viết luận điểm rõ":"Build a clear argument", "Mở bài · nêu quan điểm":"Introduction · state your view", "Nói theo nhịp tự nhiên":"Speak with a natural rhythm", "Nghe mẫu · chia cụm":"Listen · practise in chunks", "Chưa có bài phù hợp. Thử từ khóa khác nhé.":"No matching practice. Try another search term.", "Cách luyện thêm":"More ways to practise", "Chunk practice, collocations và đọc sâu nằm trong phòng luyện tập.":"Find chunk practice, collocations and deep reading in the practice room.", "Khám phá phương pháp":"Explore practice methods", "LỘ TRÌNH HÔM NAY":"TODAY'S PLAN", "Các bước tiếp theo":"Next steps", "Mở lịch học":"Open schedule", "TỪ VỰNG":"VOCABULARY", "Ôn lại cụm từ đã lưu":"Review saved phrases", "5 phút":"5 minutes", "NÓI":"SPEAKING", "Shadowing: kể về một nơi bạn thích":"Shadowing: describe a place you like", "Nghe mẫu, chia cụm, rồi nói theo nhịp.":"Listen, break it into chunks, then speak along.", "8 phút":"8 minutes", "GÓC TỰ HỌC":"STUDY GUIDE", "Gợi ý hôm nay":"Today's suggestion", "MẪU":"SAMPLE", "Hôm nay mình nên bắt đầu từ đâu?":"Where should I start today?", "Thử 12 phút dictation trước nhé. Một mục tiêu nhỏ: nghe ra âm cuối /t/ và /d/.":"Try 12 minutes of dictation. Small goal: hear the final /t/ and /d/ sounds.", "Mở bài nghe":"Open listening practice", "GỢI Ý TIẾP THEO":"UP NEXT", "Còn 8 phút? Luyện shadowing":"Have 8 minutes? Try shadowing", "HỒ SƠ HỌC TẬP":"LEARNER PROFILE", "IELTS Academic · mục tiêu 6.5":"IELTS Academic · target 6.5", "TIẾN ĐỘ MỤC TIÊU":"GOAL PROGRESS", "Ước tính từ bài luyện mẫu, không phải điểm IELTS chính thức.":"An estimate based on sample practice, not an official IELTS score.", "Xem bản đồ tiến bộ":"View progress map", "NHỊP HỌC TUẦN NÀY":"THIS WEEK", "6 ngày":"6 days", "có học":"studied", "CN · nghỉ có kế hoạch":"Sun · planned rest", "Xem lịch tuần":"View weekly plan",
@@ -1274,6 +1364,9 @@ fetch('/api/today').catch(() => null);
   }).observe(document.body, { childList: true, subtree: true });
 })();
 
+document.querySelectorAll('.language-switch [data-language]').forEach((button) => {
+  button.addEventListener('click', updateHomeProfile);
+});
 
 // Progress board: switch between current and first diagnostic band scores
 (function () {

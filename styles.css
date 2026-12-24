@@ -700,6 +700,23 @@ header.topbar .language-switch > button:focus-visible {
 #view-progress .pb-streak-dot{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#58cc02;color:#fff;font-size:10px}
 @media(max-width:480px){#view-progress .pb-profile-card{padding:15px}.pb-hero{min-height:280px}}
 
+/* Homepage learner profile */
+.library-side .profile-summary.home-profile-card{padding:18px}
+.home-profile-heading{flex-direction:column;gap:8px;text-align:center}
+.home-profile-avatar{width:76px;height:76px;border:4px solid #fff;border-radius:50%;background:#dcedd6;box-shadow:0 0 0 3px #e7f2e2,0 4px 10px rgba(53,99,73,.12);font-size:20px}
+.home-profile-avatar>span{right:-3px;bottom:0;width:22px;height:22px;font-size:10px}
+.home-profile-heading>div:last-child{justify-items:center;gap:2px}
+.home-profile-heading strong{font-size:17px}
+.home-profile-heading>div:last-child>span{font-size:10px}
+.home-profile-bio{max-width:250px;margin:9px auto 0;color:var(--ink-soft);font-size:10px;line-height:1.5;text-align:center}
+.home-profile-card .goal-track{margin-top:14px}
+.home-profile-records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.home-profile-record{display:grid;justify-items:center;gap:3px;min-width:0;padding:9px 4px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);text-align:center}
+.home-profile-record-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--paper);font-size:15px}
+.home-profile-record strong{font-size:14px;font-weight:900;line-height:1.1}
+.home-profile-record small{color:var(--ink-soft);font-size:8px;line-height:1.25}
+@media(max-width:380px){.library-side .profile-summary.home-profile-card{padding:14px}.home-profile-records{gap:5px}.home-profile-record small{font-size:7px}}
+
 /* Exam layout: split screen like computer-delivered IELTS */
 .exam-timer,.exam-palette,.exam-words{display:none}
 .full-practice-mode .exam-timer{display:inline-block;padding:7px 14px;border:2px solid var(--line);border-radius:10px;font-weight:900;font-variant-numeric:tabular-nums}
