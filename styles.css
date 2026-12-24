@@ -652,10 +652,19 @@ header.topbar .language-switch > button:focus-visible {
 #view-progress .pb-head button:disabled{color:#ccc;cursor:default}
 #view-progress .pb-col i{transition:height .25s ease}
 #view-progress .pb-badges ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;text-align:center}
-#view-progress .pb-badges i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 8px;border-radius:50%;font-style:normal;font-size:28px;background:#ffc800;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+#view-progress .pb-badges i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 8px;border:3px solid rgba(255,255,255,.9);border-radius:19px 19px 23px 23px;font-style:normal;background:#ffc800;box-shadow:0 4px 0 rgba(0,0,0,.13),inset 0 0 0 2px rgba(75,75,75,.12);transform:rotate(-3deg)}
+#view-progress .pb-badges i svg{width:34px;height:34px;fill:none;stroke:#4b4b4b;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+#view-progress .pb-badges .b1 i svg{fill:#fff4c2;stroke:#76550b}
+#view-progress .pb-badges .b1 i svg .badge-cutout{fill:#ffbe32;stroke:#76550b}
+#view-progress .pb-badges .b2 i svg{stroke:#fff}
+#view-progress .pb-badges .b3 i svg{stroke:#fff}
 #view-progress .pb-badges .b2 i{background:#1cb0f6}
 #view-progress .pb-badges .b3 i{background:#58cc02}
-#view-progress .pb-badges .locked i{background:#e5e5e5;filter:grayscale(1)}
+#view-progress .pb-badges .locked i{background:#e5e5e5;filter:grayscale(1);opacity:.68}
+#view-progress .pb-badges .locked i svg{stroke:#777}
+#view-progress .pb-badges li:nth-child(2) i{transform:rotate(3deg)}
+#view-progress .pb-badges li:nth-child(3) i{transform:rotate(-2deg)}
+#view-progress .pb-badges li:nth-child(4) i{transform:rotate(2deg)}
 #view-progress .pb-badges strong,#view-progress .pb-badges small{display:block;font-size:11px}
 @media(max-width:480px){#view-progress .pb-badges ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}}
 
@@ -688,7 +697,9 @@ header.topbar .language-switch > button:focus-visible {
 #view-progress .pb-calendar-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
 #view-progress .pb-calendar-head h3{margin:3px 0 0;font-size:15px;text-transform:capitalize}
 #view-progress .pb-streak-pill{display:flex;align-items:center;gap:4px;padding:6px 9px;border-radius:20px;background:#fff4d2;color:#4b4b4b;font-size:10px;white-space:nowrap}
-#view-progress .pb-streak-pill i{font-style:normal}
+#view-progress .pb-streak-pill i{display:grid;place-items:center;width:17px;height:17px;font-style:normal}
+#view-progress .pb-streak-pill i svg{width:16px;height:16px;fill:#ff8a00}
+#view-progress .pb-streak-pill i svg .badge-cutout{fill:#fff4d2}
 #view-progress .pb-calendar-grid{display:grid;gap:4px}
 #view-progress .pb-calendar-weekdays,#view-progress .pb-calendar-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 #view-progress .pb-calendar-weekday{display:grid;place-items:center;min-height:24px;color:#777;font-size:9px;font-weight:800}
@@ -712,7 +723,9 @@ header.topbar .language-switch > button:focus-visible {
 .home-profile-card .goal-track{margin-top:14px}
 .home-profile-records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
 .home-profile-record{display:grid;justify-items:center;gap:3px;min-width:0;padding:9px 4px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);text-align:center}
-.home-profile-record-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--paper);font-size:15px}
+.home-profile-record-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--paper)}
+.home-profile-record-icon svg{width:17px;height:17px;fill:none;stroke:#4b4b4b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.home-profile-record:first-child .home-profile-record-icon svg{stroke:#b27816}
 .home-profile-record strong{font-size:14px;font-weight:900;line-height:1.1}
 .home-profile-record small{color:var(--ink-soft);font-size:8px;line-height:1.25}
 @media(max-width:380px){.library-side .profile-summary.home-profile-card{padding:14px}.home-profile-records{gap:5px}.home-profile-record small{font-size:7px}}

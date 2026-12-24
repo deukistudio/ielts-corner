@@ -381,17 +381,22 @@ function updateHomeProfile() {
     records.className = 'home-profile-records';
     records.setAttribute('aria-label', 'Hồ sơ học tập');
     const items = [
-      ['🏅', 'Huy hiệu', 'home-profile-badges'],
-      ['📝', 'Đề đã làm', 'home-profile-tests'],
-      ['◷', 'Giờ hoạt động', 'home-profile-hours']
+      ['badge', 'Huy hiệu', 'home-profile-badges'],
+      ['tests', 'Đề đã làm', 'home-profile-tests'],
+      ['hours', 'Giờ hoạt động', 'home-profile-hours']
     ];
+    const iconMarkup = {
+      badge: '<svg viewBox="0 0 24 24"><path d="m8 3 4 2 4-2 2 4 4 2-2 4 2 4-4 2-2 4-4-2-4 2-2-4-4-2 2-4-2-4 4-2z"/><circle cx="12" cy="12" r="3.5"/></svg>',
+      tests: '<svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h5M10 13h6M10 17h6"/></svg>',
+      hours: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>'
+    };
     items.forEach(([icon, label, valueClass]) => {
       const item = document.createElement('div');
       item.className = 'home-profile-record';
       const iconElement = document.createElement('span');
       iconElement.className = 'home-profile-record-icon';
       iconElement.setAttribute('aria-hidden', 'true');
-      iconElement.textContent = icon;
+      iconElement.innerHTML = iconMarkup[icon];
       const value = document.createElement('strong');
       value.className = valueClass;
       const caption = document.createElement('small');
