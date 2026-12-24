@@ -651,21 +651,21 @@ header.topbar .language-switch > button:focus-visible {
 #view-progress .pb-head button{width:32px;height:32px;margin-left:6px;border:2px solid #e5e5e5;border-bottom-width:4px;border-radius:10px;background:#fff;color:#1cb0f6;font-size:20px;line-height:1;cursor:pointer}
 #view-progress .pb-head button:disabled{color:#ccc;cursor:default}
 #view-progress .pb-col i{transition:height .25s ease}
-#view-progress .pb-badges ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;text-align:center}
-#view-progress .pb-badges i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 8px;border:3px solid rgba(255,255,255,.9);border-radius:19px 19px 23px 23px;font-style:normal;background:#ffc800;box-shadow:0 4px 0 rgba(0,0,0,.13),inset 0 0 0 2px rgba(75,75,75,.12);transform:rotate(-3deg)}
-#view-progress .pb-badges i svg{width:34px;height:34px;fill:none;stroke:#4b4b4b;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
-#view-progress .pb-badges .b1 i svg{fill:#fff4c2;stroke:#76550b}
-#view-progress .pb-badges .b1 i svg .badge-cutout{fill:#ffbe32;stroke:#76550b}
-#view-progress .pb-badges .b2 i svg{stroke:#fff}
-#view-progress .pb-badges .b3 i svg{stroke:#fff}
-#view-progress .pb-badges .b2 i{background:#1cb0f6}
-#view-progress .pb-badges .b3 i{background:#58cc02}
-#view-progress .pb-badges .locked i{background:#e5e5e5;filter:grayscale(1);opacity:.68}
-#view-progress .pb-badges .locked i svg{stroke:#777}
-#view-progress .pb-badges li:nth-child(2) i{transform:rotate(3deg)}
-#view-progress .pb-badges li:nth-child(3) i{transform:rotate(-2deg)}
-#view-progress .pb-badges li:nth-child(4) i{transform:rotate(2deg)}
+#view-progress .pb-badges ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#view-progress .pb-badges li{min-width:0;padding:9px;border:1px solid #e5e5e5;border-radius:12px;background:#fff}
+#view-progress .pb-badges i{display:grid;place-items:center;width:42px;height:42px;margin:0 0 10px;border-radius:10px;font-style:normal;background:#e7f3f8}
+#view-progress .pb-badges i svg{width:25px;height:25px;fill:none;stroke:#386276;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#view-progress .pb-badges .b1 i{background:#f6efe2}
+#view-progress .pb-badges .b1 i svg{fill:#d9a14e;stroke:#7a5728;stroke-width:2}
+#view-progress .pb-badges .b1 i svg .badge-cutout{fill:#f6efe2;stroke:#7a5728}
+#view-progress .pb-badges .b2 i{background:#e7f3f8}
+#view-progress .pb-badges .b3 i{background:#edf4e8}
+#view-progress .pb-badges .b3 i svg{stroke:#557a40}
+#view-progress .pb-badges .locked i{background:#f1f1ef}
+#view-progress .pb-badges .locked i svg{stroke:#8b8b85}
 #view-progress .pb-badges strong,#view-progress .pb-badges small{display:block;font-size:11px}
+#view-progress .pb-badges strong{min-height:27px;line-height:1.25}
+#view-progress .pb-badges small{margin-top:3px;color:#777;font-size:10px}
 @media(max-width:480px){#view-progress .pb-badges ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}}
 
 /* Personal progress highlights */
@@ -752,6 +752,15 @@ header.topbar .language-switch > button:focus-visible {
  .full-practice-mode .exercise-workspace:has(#full-test-controls:not([hidden])) .listen-player~.source-prompt,
  .full-practice-mode .exercise-workspace:has(.listen-player:not([hidden])):has(#full-test-controls:not([hidden])) .source-prompt{padding-top:120px}
 }
+
+#view-progress .pb-hero{position:relative;isolation:isolate;overflow:hidden;min-height:310px;background:#eef1e8;color:#26372d}
+#view-progress .pb-hero::after{position:absolute;inset:0 0 0 auto;width:44%;background:linear-gradient(90deg,#eef1e8 0%,rgba(238,241,232,.25) 38%,rgba(238,241,232,0) 70%),url("progress-sunflowers.png") center/cover;content:""}
+#view-progress .pb-hero-copy{position:relative;z-index:1;max-width:62%}
+#view-progress .pb-hero h1{max-width:100%;color:#26372d}
+#view-progress .pb-greeting{color:#637569;opacity:1}
+#view-progress .pb-cta{background:#26372d;color:#fff}
+#view-progress .pb-art{display:none}
+@media(max-width:560px){#view-progress .pb-hero{min-height:280px;padding:20px}#view-progress .pb-hero::after{width:58%;opacity:.42}#view-progress .pb-hero-copy{max-width:100%}#view-progress .pb-hero h1{max-width:85%;font-size:clamp(25px,7vw,32px)}}
 
 /* Exam bottom bar, choices and speaking timers */
 .exam-bar,.exam-speaking{display:none}
